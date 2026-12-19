@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handstage.local/schemas/h3d-manifest.schema.json",
+  "title": "HandStage 3D Asset Manifest",
+  "description": "Manifest for a portable .h3d package containing a visible glTF model and a separate collision proxy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "asset", "files", "collision", "interaction"],
+  "properties": {
+    "format": { "const": "handstage-asset" },
+    "formatVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "assetVersion", "units", "upAxis"],
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9._:-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "assetVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "author": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "units": { "enum": ["meters"] },
+        "upAxis": { "enum": ["Y"] },
+        "tags": { "type": "array", "maxItems": 32, "items": { "type": "string", "maxLength": 40 } }
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "collision"],
+      "properties": {
+        "model": { "$ref": "#/$defs/packageFile" },
+        "collision": { "$ref": "#/$defs/packageFile" },
+        "preview": { "$ref": "#/$defs/packageFile" }
+      }
+    },
+    "collision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "source", "purpose"],
+      "properties": {
+        "type": { "enum": ["triangle-mesh"] },
+        "source": { "const": "collision.glb" },
+        "purpose": { "const": "interaction" },
+        "debugColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "localTransform": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "position": { "$ref": "#/$defs/vec3", "default": [0, 0, 0] },
+            "rotationEuler": { "$ref": "#/$defs/vec3", "default": [0, 0, 0] },
+            "scale": { "$ref": "#/$defs/vec3", "default": [1, 1, 1] }
+          }
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selectGesture", "grabGesture", "releaseGesture"],
+      "properties": {
+        "selectGesture": { "enum": ["point", "pinch"] },
+        "grabGesture": { "enum": ["pinch"] },
+        "releaseGesture": { "enum": ["open-palm"] },
+        "allowScale": { "type": "boolean", "default": false },
+        "allowRotate": { "type": "boolean", "default": false },
+        "allowDuplicate": { "type": "boolean", "default": true }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional application-specific, non-executable metadata.",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number" },
+        { "type": "number" },
+        { "type": "number" }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "packageFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+$", "not": { "pattern": "(^/|(^|/)\\.\\.(/|$))" } },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "contentType": { "type": "string", "maxLength": 100 }
+      }
+    }
+  }
+}

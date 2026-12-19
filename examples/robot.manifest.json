@@ -1,0 +1,54 @@
+{
+  "format": "handstage-asset",
+  "formatVersion": "1.0.0",
+  "asset": {
+    "id": "sample.robot.basic",
+    "name": "Sample Robot",
+    "assetVersion": "1.0.0",
+    "author": "HandStage Example Assets",
+    "description": "Example package manifest. Replace the SHA-256 values when packaging actual GLB files.",
+    "units": "meters",
+    "upAxis": "Y",
+    "tags": ["sample", "robot", "demo"]
+  },
+  "files": {
+    "model": {
+      "path": "model.glb",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "contentType": "model/gltf-binary"
+    },
+    "collision": {
+      "path": "collision.glb",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "contentType": "model/gltf-binary"
+    },
+    "preview": {
+      "path": "preview.webp",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "contentType": "image/webp"
+    }
+  },
+  "collision": {
+    "type": "triangle-mesh",
+    "source": "collision.glb",
+    "purpose": "interaction",
+    "debugColor": "#00e5ff",
+    "localTransform": {
+      "position": [0, 0, 0],
+      "rotationEuler": [0, 0, 0],
+      "scale": [1, 1, 1]
+    }
+  },
+  "interaction": {
+    "selectGesture": "point",
+    "grabGesture": "pinch",
+    "releaseGesture": "open-palm",
+    "allowScale": false,
+    "allowRotate": false,
+    "allowDuplicate": true
+  },
+  "metadata": {
+    "license": "CC0-1.0",
+    "exampleOnly": true
+  }
+}
